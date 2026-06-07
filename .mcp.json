@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "godot": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "@coding-solo/godot-mcp"
+      ],
+      "env": {
+        "GODOT_PATH": "C:\\Users\\David\\dead-pixel-os\\Castlevania\\tools\\godot\\Godot_v4.6.3-stable_win64_console.exe",
+        "DEBUG": "true"
+      }
+    }
+  }
+}

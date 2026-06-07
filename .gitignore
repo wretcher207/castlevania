@@ -1,0 +1,44 @@
+# Godot
+.godot/
+.import/
+export.cfg
+export_presets.cfg
+
+# ROMs and extracted dumps (copyrighted Nintendo/Konami material)
+rom/
+assets/raw/
+dumps/
+*.nes
+*.nsf
+*.ftm
+
+# Builds
+build/
+bin/
+*.exe
+*.pck
+*.zip
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Temp
+tmp/
+*.tmp
+*.bak
+
+# Cloned reference repos (re-clone per docs/reference/README.md)
+docs/reference/castlevania-godot-public/
+
+# Third-party MCP plugin source (installed via npx per .mcp.json)
+tools/godot-mcp/
