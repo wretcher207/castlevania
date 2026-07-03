@@ -1,0 +1,59 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://src/levels/test_stage.gd" id="1_stage_script"]
+
+[sub_resource type="RectangleShape2D" id="FloorRect"]
+size = Vector2(512, 16)
+
+[sub_resource type="RectangleShape2D" id="PlatformRect"]
+size = Vector2(64, 16)
+
+[sub_resource type="RectangleShape2D" id="WinTriggerRect"]
+size = Vector2(16, 240)
+
+[node name="TestStage" type="Node2D"]
+script = ExtResource("1_stage_script")
+
+; ---- Visible floor (ColorRect won't work in 2D, use Polygon2D as fallback) ----
+[node name="FloorVisual" type="Polygon2D" parent="."]
+color = Color(0.4, 0.25, 0.1, 1.0)
+polygon = PackedVector2Array(0, 216, 512, 216, 512, 232, 0, 232)
+
+; ---- Visible platform ----
+[node name="PlatformVisual" type="Polygon2D" parent="."]
+color = Color(0.3, 0.2, 0.08, 1.0)
+polygon = PackedVector2Array(168, 168, 232, 168, 232, 184, 168, 184)
+
+; ---- Win zone visual ----
+[node name="WinZoneVisual" type="Polygon2D" parent="."]
+color = Color(0, 1, 0, 0.3)
+polygon = PackedVector2Array(496, 0, 512, 0, 512, 240, 496, 240)
+
+; ---- Floor collision (full width, 16px tall) ----
+[node name="Floor" type="StaticBody2D" parent="."]
+collision_layer = 1
+position = Vector2(256, 224)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor"]
+shape = SubResource("FloorRect")
+
+; ---- Raised platform collision (64px wide, 16px tall) ----
+[node name="Platform" type="StaticBody2D" parent="."]
+collision_layer = 1
+position = Vector2(200, 176)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform"]
+shape = SubResource("PlatformRect")
+
+; ---- Win trigger ----
+[node name="WinTrigger" type="Area2D" parent="."]
+collision_layer = 1
+collision_mask = 2
+position = Vector2(504, 120)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WinTrigger"]
+shape = SubResource("WinTriggerRect")
+
+[node name="Label" type="Label" parent="WinTrigger"]
+text = "▶"
+position = Vector2(4, -8)

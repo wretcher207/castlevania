@@ -39,6 +39,12 @@ tmp/
 
 # Cloned reference repos (re-clone per docs/reference/README.md)
 docs/reference/castlevania-godot-public/
+docs/reference/cv1-disasm/
 
 # Third-party MCP plugin source (installed via npx per .mcp.json)
 tools/godot-mcp/
+
+# Nested reference/working copy with ROM + extracted material (public repo — keep local)
+castlevania/
+assets/simon_sprites.png
+assets/simon_sprites.png.import
