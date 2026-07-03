@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bstageclear000001"]
+
+[node name="StageClearOverlay" type="CanvasLayer"]
+visible = false
+layer = 10
+
+[node name="Panel" type="ColorRect" parent="."]
+anchors_preset = 15
+size = Vector2(256, 240)
+color = Color(0, 0, 0, 0.7)
+
+[node name="Label" type="Label" parent="."]
+anchors_preset = 8
+text = "STAGE CLEAR"
+horizontal_alignment = 1
+vertical_alignment = 1
+add_theme_font_size_override("font_size", 16)
+add_theme_color_override("font_color", Color(1, 0.85, 0.2, 1))

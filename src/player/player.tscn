@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://src/player/player.gd" id="1_player"]
+[ext_resource type="Texture2D" path="res://assets/simon_sprites.png" id="2_simon"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_16x32"]
+size = Vector2(14, 30)
+
+[node name="Player" type="CharacterBody2D" groups=["player"]]
+collision_layer = 2
+collision_mask = 5
+script = ExtResource("1_player")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_16x32")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_simon")
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 32)
+position = Vector2(0, -3)
